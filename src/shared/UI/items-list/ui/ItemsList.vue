@@ -14,5 +14,6 @@ const props = defineProps({
   flex-direction: row;
   gap: 10px;
   flex-wrap: wrap;
+  align-items: flex-start;
 }
 </style>

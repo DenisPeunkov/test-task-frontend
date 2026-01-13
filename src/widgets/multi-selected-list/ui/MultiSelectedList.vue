@@ -9,6 +9,7 @@
       </template>
     </ItemsList>
     <span v-else>Нет выбранных элементов</span>
+    <span>Выбрано: {{ selectedItemsMap.size }}/{{ maxSelectedItems }}</span>
   </div>
   <ItemsList :items="items">
     <template #default="{ item }">
@@ -30,6 +31,7 @@ import { ItemCard } from '@/shared/UI/item-card';
 import { computed } from 'vue';
 
 const {items, selectedItemsMap} = useMultiSelected()
+const  maxSelectedItems = 6
 
 const selectedItems = computed(() => Array.from(selectedItemsMap.values()));
 
@@ -37,7 +39,7 @@ const handleSelect = (item) => {
   if (selectedItemsMap.has(item.id)) {
     selectedItemsMap.delete(item.id);
   } 
-  else if (selectedItemsMap.size < 6){
+  else if (selectedItemsMap.size < maxSelectedItems){
     selectedItemsMap.set(item.id, item);
   } 
   else {
@@ -49,5 +51,8 @@ const handleSelect = (item) => {
 .selected-items{
   border-bottom: 1px solid #334155;
   padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 </style>
