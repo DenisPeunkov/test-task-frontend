@@ -38,6 +38,7 @@
     width: fit-content;
     overflow: hidden;
     &__title{
+      width: 100%;
       font-weight: 700;
       padding: 5px;
       border-bottom: 1px solid $primary-color;
@@ -45,6 +46,7 @@
     }
     &__content{
       padding: 10px;
+      overflow: auto;
     }
     &_clickable {
     cursor: pointer;

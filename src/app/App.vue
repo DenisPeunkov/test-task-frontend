@@ -1,7 +1,6 @@
 <template>
   <ContentWrapper horizontal>
     <MultiSelectedList/>
-    <Divider/>
     <SelectList/>
   </ContentWrapper>
 </template>
